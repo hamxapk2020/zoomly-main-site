@@ -83,11 +83,13 @@ import GuestUserInforForm from '@/components/checkout-page/guest-user/GuestUserI
 import DineInPreferableTime from '@/components/checkout-page/DineInPreferableTime'
 import CustomNextImage from '@/components/CustomNextImage'
 
-let currentDate = moment().format('YYYY/MM/DD HH:mm')
-let nextday = moment(currentDate).add(1, 'days').format('YYYY/MM/DD')
+let currentMoment = moment()
+let currentDate = currentMoment.format('YYYY/MM/DD HH:mm')
+let nextdayMoment = currentMoment.clone().add(1, 'days')
+let nextday = nextdayMoment.format('YYYY/MM/DD')
 
-let today = moment(currentDate).format('dddd')
-let tomorrow = moment(nextday).format('dddd')
+let today = currentMoment.format('dddd')
+let tomorrow = nextdayMoment.format('dddd')
 
 var CurrentDatee = moment().format()
 
@@ -677,11 +679,13 @@ const CheckoutPage = ({ isDineIn }) => {
                 } else {
                     if (subscriptionStates.type !== 'daily') {
                         let startDate = moment(
-                            subscriptionStates.startDate
+                            subscriptionStates.startDate,
+                            'YYYY/MM/DD HH:mm'
                         ).format('D')
-                        let endDate = moment(subscriptionStates.endDate).format(
-                            'D'
-                        )
+                        let endDate = moment(
+                            subscriptionStates.endDate,
+                            'YYYY/MM/DD HH:mm'
+                        ).format('D')
                         let dateEnd = moment(
                             subscriptionStates.endDate,
                             'YYYY/MM/DD HH:mm'
