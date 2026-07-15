@@ -31,6 +31,9 @@ import i18n, { t } from 'i18next'
 import '@/styles/global.css'
 import '@/styles/nprogress.css'
 
+import moment from 'moment'
+moment.suppressDeprecationWarnings = true
+
 const Footer = dynamic(() => import('@/components/footer/Footer'), {
     ssr: false,
 })
