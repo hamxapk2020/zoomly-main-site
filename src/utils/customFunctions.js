@@ -512,11 +512,24 @@ export const getDeliveryFees = (
         }
     }
 }
+export const parseDateTolerant = (date) => {
+    if (date == null) return moment.invalid()
+    if (moment.isMoment(date) || moment.isDate(date)) return moment(date)
+    const str = String(date)
+    const parsed = moment(str, [
+        'YYYY/MM/DD HH:mm',
+        'YYYY/MM/DD HH:mm:ss',
+        'YYYY-MM-DD HH:mm',
+        'YYYY-MM-DD HH:mm:ss',
+    ])
+    if (parsed.isValid()) return parsed
+    return moment(date)
+}
 export const getDateFormat = (date) => {
-    return moment(date).format('LL')
+    return parseDateTolerant(date).format('LL')
 }
 export const getDateFormatAnotherWay = (date) => {
-    return moment(date).format('ll')
+    return parseDateTolerant(date).format('ll')
 }
 
 export const getTotalVariationsPrice = (variations) => {
@@ -887,20 +900,20 @@ export const isFoodAvailableBySchedule = (cart, selectedTime) => {
 }
 
 export const FormatedDateWithTime = (date) => {
-    let dateString = moment(date).format('YYYY/MM/DD hh:mm a')
+    let dateString = parseDateTolerant(date).format('YYYY/MM/DD hh:mm a')
     return dateString
 }
 export const FormatedDateWithTimeAnotherType = (date) => {
     let timeFormat = global?.timeformat
     if (timeFormat === '12') {
-        return moment(date).format('ll hh:mm a')
+        return parseDateTolerant(date).format('ll hh:mm a')
     } else {
-        return moment(date).format('ll HH:mm')
+        return parseDateTolerant(date).format('ll HH:mm')
     }
 }
 
 export const formatedDate = (data) => {
-    let date = moment(data).format('MMM Do YY')
+    let date = parseDateTolerant(data).format('MMM Do YY')
     return date
 }
 export const restaurantDiscountTag = (

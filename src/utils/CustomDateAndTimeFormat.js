@@ -1,5 +1,5 @@
-import moment from 'moment'
+import { parseDateTolerant } from '@/utils/customFunctions'
 
 export const CustomDateFormat = (date) => {
-    return moment(date).format('ll')
+    return parseDateTolerant(date).format('ll')
 }

@@ -1,13 +1,13 @@
 import { useSelector } from 'react-redux'
-import moment from 'moment'
+import { parseDateTolerant } from '@/utils/customFunctions'
 
 const CustomFormatedTime = ({ date }) => {
     const { global } = useSelector((state) => state.globalSettings)
     let timeFormat = global?.timeformat
     if (timeFormat === '12') {
-        return moment(date).format('hh:mm a')
+        return parseDateTolerant(date).format('hh:mm a')
     } else {
-        return moment(date).format('HH:mm')
+        return parseDateTolerant(date).format('HH:mm')
     }
 }
 

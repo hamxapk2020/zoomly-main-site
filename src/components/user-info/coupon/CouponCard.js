@@ -6,12 +6,11 @@ import percentageCoupon from '../../../../public/static/profile/couponper.svg'
 import CouponVector from './CouponVector'
 import { useTheme } from '@mui/material/styles'
 import { useSelector } from 'react-redux'
-import { getAmount } from '@/utils/customFunctions'
+import { getAmount, parseDateTolerant } from '@/utils/customFunctions'
 import { t } from 'i18next'
 import CustomCopyWithTooltip from './CustomCopyWithToolTip'
 import amount_coupon from '../../../../public/static/profile/amountcoupon.svg'
 import { CouponTypography } from '../loyality/Loyality.style'
-import moment from 'moment'
 import LoadingButton from '@mui/lab/LoadingButton'
 import CustomNextImage from '@/components/CustomNextImage'
 
@@ -152,9 +151,9 @@ const CouponCard = ({
                         textAlign="center"
                         color={theme.palette.neutral[1000]}
                     >
-                        {`${moment(coupon?.start_date).format(
+                        {`${parseDateTolerant(coupon?.start_date).format(
                             'DD MMM, YYYY'
-                        )} to ${moment(coupon?.expire_date).format(
+                        )} to ${parseDateTolerant(coupon?.expire_date).format(
                             'DD MMM, YYYY'
                         )}`}
                     </Typography>
