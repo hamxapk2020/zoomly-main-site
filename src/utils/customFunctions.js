@@ -212,7 +212,7 @@ export const getProductDiscount = (items, restaurantData) => {
         let endTime = restaurantData?.data?.discount?.end_time
         let combinedEndDateTime = moment(
             `${endDate} ${endTime}`,
-            'YYYY-MM-DD HH:mm:ss'
+            'YYYY/MM/DD HH:mm:ss'
         ).format()
         let currentDateTime = moment().format()
         if (combinedEndDateTime > currentDateTime) {
@@ -848,7 +848,7 @@ export const getDiscountForTag = (restaurantDiscount) => {
     let endTime = restaurantDiscount?.end_time
     let combinedEndDateTime = moment(
         `${endDate} ${endTime}`,
-        'YYYY-MM-DD HH:mm:ss'
+        'YYYY/MM/DD HH:mm:ss'
     ).format()
     let currentDateTime = moment().format()
     if (combinedEndDateTime > currentDateTime) {
@@ -887,7 +887,7 @@ export const isFoodAvailableBySchedule = (cart, selectedTime) => {
 }
 
 export const FormatedDateWithTime = (date) => {
-    let dateString = moment(date).format('YYYY-MM-DD hh:mm a')
+    let dateString = moment(date).format('YYYY/MM/DD hh:mm a')
     return dateString
 }
 export const FormatedDateWithTimeAnotherType = (date) => {
