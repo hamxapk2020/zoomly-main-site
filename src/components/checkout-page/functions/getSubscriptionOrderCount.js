@@ -16,8 +16,8 @@ const isRestaurantOpen = (restaurantSchedule,dayNumber, selectedTime)=>{
     return isOpen
 }
 export const getSubscriptionOrderCount = (restaurantSchedule, type, startDate, endDate,days)=>{
-    let start_date = moment(startDate);
-    let end_date = moment(endDate);
+    let start_date = moment(startDate, 'yyyy/MM/DD HH:mm')
+    let end_date = moment(endDate, 'yyyy/MM/DD HH:mm')
     let startingDate = start_date;
     let count =0
     let dayCount = 0
